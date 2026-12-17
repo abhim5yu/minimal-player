@@ -2,7 +2,7 @@
 
 A Mochy custom player module based on the supplied Churchyard reference.
 
-## Design (2.1.2)
+## Design (2.1.3)
 
 - Near-black player canvas and compact native header
 - Centered flowing lyrics panel
@@ -12,7 +12,7 @@ A Mochy custom player module based on the supplied Churchyard reference.
 
 ## Install
 
-Download the repository ZIP and import it in Mochy through Settings → Modules → Add a module → Add from a file. Select the ZIP, add it and enable the module. Re-importing the same module ID updates the existing module.
+Download `minimal-player.mochyymodule.zip` from the GitHub Releases page and import that archive in Mochy through Settings → Modules → Add a module → Add from a file. Do not use the repository source ZIP. The release workflow attaches the installable module archive when a GitHub release is published. Re-importing the same module ID updates the existing module.
 
 ## Progress ring
 
