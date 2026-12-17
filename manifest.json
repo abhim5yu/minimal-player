@@ -191,18 +191,6 @@
       {
         "type": "space",
         "size": 4
-      },
-      {
-        "type": "progress",
-        "style": "thin",
-        "color": "#E85A2A",
-        "track": "#20FFFFFF",
-        "times": false,
-        "seek": true
-      },
-      {
-        "type": "space",
-        "size": 4
       }
     ],
     "menuButton": {
