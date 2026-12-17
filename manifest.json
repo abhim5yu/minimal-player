@@ -1,8 +1,8 @@
 {
   "id": "minimal-player",
   "name": "Minimal Player",
-  "version": "1.0.3",
-  "description": "Immersive portrait-cover player with a blurred cover backdrop, flowing lyrics and vertical translucent controls.",
+  "version": "1.0.4",
+  "description": "Immersive portrait-cover player with a blurred cover backdrop, flowing lyrics and horizontal translucent controls with a red like button.",
   "author": "abhim5yu",
   "player": {
     "id": "minimal",
@@ -55,85 +55,83 @@
         "size": 22
       },
       {
-        "type": "row",
-        "gap": 12,
+        "type": "column",
+        "gap": 4,
         "blocks": [
           {
-            "type": "column",
-            "grow": true,
-            "gap": 4,
-            "blocks": [
-              {
-                "type": "title",
-                "size": 40,
-                "weight": "bold",
-                "align": "start",
-                "color": "#FFFFFFFF",
-                "lines": 2
-              },
-              {
-                "type": "lyrics",
-                "style": "flow",
-                "height": 190,
-                "size": 27,
-                "color": "#99FFFFFF",
-                "active": "#FFFFFFFF",
-                "align": "start"
-              },
-              {
-                "type": "space",
-                "grow": true
-              },
-              {
-                "type": "artist",
-                "size": 14,
-                "align": "start",
-                "color": "#CCFFFFFF",
-                "lines": 2
-              },
-              {
-                "type": "album",
-                "size": 18,
-                "weight": "bold",
-                "align": "start",
-                "color": "#FFFFFFFF",
-                "lines": 2
-              }
-            ]
+            "type": "title",
+            "size": 40,
+            "weight": "bold",
+            "align": "start",
+            "color": "#FFFFFFFF",
+            "lines": 2
           },
           {
-            "type": "column",
-            "gap": 12,
-            "blocks": [
-              {
-                "type": "button",
-                "action": "like",
-                "size": 54,
-                "color": "#FFFFFFFF",
-                "fill": "#22FFFFFF"
-              },
-              {
-                "type": "button",
-                "action": "previous",
-                "size": 54,
-                "color": "#FFFFFFFF",
-                "fill": "#22FFFFFF"
-              },
-              {
-                "type": "button",
-                "action": "playPause",
-                "size": 54,
-                "color": "#FFFFFFFF",
-                "fill": "#22FFFFFF"
-              },
-              {
-                "type": "button",
-                "action": "next",
-                "size": 54,
-                "color": "#FFFFFFFF",
-                "fill": "#22FFFFFF"
-              }
-            ]
+            "type": "lyrics",
+            "style": "flow",
+            "height": 190,
+            "size": 27,
+            "color": "#99FFFFFF",
+            "active": "#FFFFFFFF",
+            "align": "start"
+          },
+          {
+            "type": "space",
+            "grow": true
+          },
+          {
+            "type": "artist",
+            "size": 14,
+            "align": "start",
+            "color": "#CCFFFFFF",
+            "lines": 2
+          },
+          {
+            "type": "album",
+            "size": 18,
+            "weight": "bold",
+            "align": "start",
+            "color": "#FFFFFFFF",
+            "lines": 2
+          }
+        ]
+      },
+      {
+        "type": "space",
+        "size": 14
+      },
+      {
+        "type": "row",
+        "gap": 22,
+        "align": "center",
+        "blocks": [
+          {
+            "type": "button",
+            "action": "like",
+            "size": 48,
+            "color": "#FFFF3030",
+            "fill": "#22FFFFFF"
+          },
+          {
+            "type": "button",
+            "action": "previous",
+            "size": 48,
+            "color": "#FFFFFFFF",
+            "fill": "#22FFFFFF"
+          },
+          {
+            "type": "button",
+            "action": "playPause",
+            "size": 58,
+            "color": "#FFFFFFFF",
+            "fill": "#22FFFFFF"
+          },
+          {
+            "type": "button",
+            "action": "next",
+            "size": 48,
+            "color": "#FFFFFFFF",
+            "fill": "#22FFFFFF"
           }
         ]
       },
