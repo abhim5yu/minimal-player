@@ -1,28 +1,38 @@
 {
   "id": "minimal-player",
   "name": "Minimal Player",
-  "version": "2.0.1",
-  "description": "Churchyard-inspired full-screen player with flowing lyrics, orange transport controls and circular artwork.",
+  "version": "2.1.0",
+  "description": "Churchyard-inspired Mochy player with a dark canvas, flowing lyrics, orange transport controls and a circular seek ring.",
   "author": "abhim5yu",
+  "category": "looks",
+  "subcategory": "player",
   "player": {
     "id": "churchyard",
     "name": "Churchyard",
     "background": {
-      "type": "solid",
-      "color": "#FF101010"
+      "type": "color",
+      "color": "#101010"
     },
     "dim": 0,
     "padding": 18,
     "align": "center",
     "scroll": false,
-    "blocks": [
+    "handle": true,
+    "header": [
+      {
+        "type": "button",
+        "action": "close",
+        "size": 34,
+        "color": "#FFFFFFFF",
+        "fill": "#00000000"
+      },
       {
         "type": "space",
-        "size": 6
+        "grow": true
       },
       {
         "type": "column",
-        "gap": 3,
+        "gap": 1,
         "blocks": [
           {
             "type": "artist",
@@ -41,25 +51,27 @@
             "lines": 1
           }
         ]
-      },
+      }
+    ],
+    "blocks": [
       {
         "type": "space",
-        "size": 20
+        "size": 16
       },
       {
         "type": "box",
         "fill": "#0AFFFFFF",
         "corner": 30,
         "stroke": 1,
-        "strokeColor": "#12FFFFFF",
-        "padding": 20,
-        "gap": 8,
+        "strokeColor": "#18FFFFFF",
+        "padding": 18,
+        "gap": 6,
         "blocks": [
           {
             "type": "lyrics",
             "style": "flow",
-            "height": 160,
-            "size": 17,
+            "height": 142,
+            "size": 18,
             "color": "#55FFFFFF",
             "active": "#FFFFFFFF",
             "align": "center"
@@ -68,52 +80,88 @@
       },
       {
         "type": "space",
-        "size": 14
+        "size": 18
       },
       {
         "type": "row",
-        "gap": 16,
+        "gap": 18,
         "blocks": [
+          {
+            "type": "space",
+            "grow": true
+          },
           {
             "type": "button",
             "action": "previous",
             "size": 54,
             "color": "#FFFFFFFF",
-            "fill": "#14FFFFFF"
+            "fill": "#16FFFFFF"
           },
           {
             "type": "button",
             "action": "playPause",
-            "size": 82,
+            "size": 84,
             "color": "#FFFFFFFF",
-            "fill": "#FFE05A2A"
+            "fill": "#FFE65B2A"
           },
           {
             "type": "button",
             "action": "next",
             "size": 54,
             "color": "#FFFFFFFF",
-            "fill": "#14FFFFFF"
+            "fill": "#16FFFFFF"
+          },
+          {
+            "type": "space",
+            "grow": true
           }
         ]
       },
       {
         "type": "space",
-        "size": 12
+        "size": 18
+      },
+      {
+        "type": "row",
+        "gap": 8,
+        "blocks": [
+          {
+            "type": "button",
+            "action": "otherMenu",
+            "size": 44,
+            "color": "#BFFFFFFF",
+            "fill": "#12FFFFFF"
+          },
+          {
+            "type": "space",
+            "grow": true
+          },
+          {
+            "type": "button",
+            "action": "like",
+            "size": 44,
+            "color": "#FFFFFFFF",
+            "fill": "#12FFFFFF"
+          }
+        ]
+      },
+      {
+        "type": "space",
+        "size": 6
       },
       {
         "type": "stack",
-        "height": 350,
+        "height": 352,
         "align": "center",
         "blocks": [
           {
             "type": "shape",
             "shape": "circle",
-            "width": 346,
-            "height": 346,
+            "width": 352,
+            "height": 352,
             "color": "#00000000",
-            "stroke": 1.5,
-            "strokeColor": "#66FFFFFF"
+            "stroke": 1,
+            "strokeColor": "#33FFFFFF"
           },
           {
             "type": "cover",
@@ -127,34 +175,24 @@
             ]
           },
           {
-            "type": "button",
-            "action": "otherMenu",
-            "size": 44,
-            "color": "#BFFFFFFF",
-            "fill": "#0DFFFFFF",
-            "x": -160,
-            "y": -140
-          },
-          {
-            "type": "button",
-            "action": "like",
-            "size": 44,
-            "color": "#FFFFFFFF",
-            "fill": "#0DFFFFFF",
-            "x": 160,
-            "y": -140
+            "type": "shader",
+            "shader": "shaders/progress-ring.agsl",
+            "width": 352,
+            "height": 352,
+            "corner": 176,
+            "fallback": "#00000000"
           }
         ]
       },
       {
         "type": "space",
-        "size": 8
+        "size": 4
       },
       {
         "type": "progress",
         "style": "thin",
-        "color": "#FFE05A2A",
-        "track": "#22FFFFFF",
+        "color": "#E85A2A",
+        "track": "#20FFFFFF",
         "times": false,
         "seek": true
       },
@@ -172,7 +210,8 @@
   },
   "look": {
     "playerStyle": "MODULE",
-    "accentColor": "#E05A2A",
+    "accentColor": "#E85A2A",
+    "dynamicTheme": "false",
     "pureBlack": "true",
     "blur": "false"
   }
