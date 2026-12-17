@@ -1,26 +1,28 @@
 # Minimal Player
 
-A JSON-only Mochy custom player module. Version 2.0.1 recreates the supplied Churchyard-inspired reference with a near-black canvas, centered flowing lyrics, orange playback control, circular artwork, subtle circular artwork rim, and a seek control.
+A Mochy custom player module based on the supplied Churchyard reference.
 
-## Design (2.0.1)
+## Design (2.1.0)
 
-- Near-black full-screen player with Mochy's native header and menu
-- Artist and title centered above a translucent lyrics panel
-- Previous, orange play/pause, and next controls
-- Large circular album artwork with a fine outer rim
-- Like and song-menu controls over the artwork
-- Native seek control, synced lyrics, and animated cover support where available
+- Fixed near-black player background
+- Compact artist/title header with a native close button and Mochy chevron
+- Centered translucent lyrics panel with flowing synchronized lyrics
+- Separate previous, orange play/pause and next controls
+- Song menu and like controls on opposite sides above the cover
+- Large circular artwork with a shader-drawn radial progress ring and position knob
+- Thin native seek control retained for reliable touch seeking
+- Animated cover support when the source provides it
 
 ## Install
 
-Download this repository as a ZIP, then in Mochy open **Settings → Modules → Add a module → Add from a file**, add it and enable it.
+Download this repository as a ZIP, then in Mochy open **Settings → Modules → Add a module → Add from a file**, select the ZIP, add it and enable it.
 
-The module selects its own player style while enabled. If another look changes the same player-related settings, move Minimal Player above that look in the Modules list.
+The module uses Mochy's native MODULE player style. If another look changes the same global accent or blur settings, move Minimal Player above that look in the Modules list.
 
 ## Notes
 
-Mochy renders the screen using its native module blocks; this repository contains no app code or scripts. Lyrics appear when Mochy has synced lyrics available.
+The layout uses Mochy's documented player blocks. The radial ring is drawn by shaders/progress-ring.agsl using Mochy's playback-progress uniform. The native thin seek bar remains as the touch-seek control because Mochy's built-in progress block only offers line, thick, pill and thin styles; the shader ring itself is a visual progress display.
 
-Mochy's documented progress block supports line, thick, pill and thin seek styles. The reference's circular seek track is therefore represented by a fine circular artwork rim, while the actual seek control remains a native thin bar. Mochy's documented button actions include like but not dislike; the left-side secondary button opens the song menu.
+Lyrics appear when Mochy has synchronized lyrics available. Animated cover playback depends on the current song and source.
 
-The manifest follows the [Mochy module documentation](https://mochy.fun/wiki/).
+Documentation: [Mochy Modules Wiki](https://mochy.fun/wiki/).
