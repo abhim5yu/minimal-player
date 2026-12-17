@@ -1,0 +1,103 @@
+{
+  "id": "minimal-player",
+  "name": "Minimal Player",
+  "version": "1.0.0",
+  "description": "A clean, square-cover Mochy player with a solid background and horizontal playback controls.",
+  "author": "abhim5yu",
+  "category": "looks",
+  "subcategory": "player",
+  "player": {
+    "id": "minimal",
+    "name": "Minimal",
+    "background": {
+      "type": "color",
+      "color": "#101010"
+    },
+    "dim": 0,
+    "padding": 24,
+    "align": "center",
+    "menuButton": {
+      "side": "end",
+      "color": "#FFFFFF",
+      "fill": "#00000000"
+    },
+    "blocks": [
+      {
+        "type": "space",
+        "grow": true
+      },
+      {
+        "type": "cover",
+        "shape": "square",
+        "corner": 0,
+        "size": 0.82,
+        "fit": "crop",
+        "shadow": false
+      },
+      {
+        "type": "space",
+        "size": 26
+      },
+      {
+        "type": "title",
+        "size": 22,
+        "weight": "bold",
+        "align": "start",
+        "color": "#FFFFFF"
+      },
+      {
+        "type": "artist",
+        "size": 14,
+        "align": "start",
+        "color": "#B8B8B8"
+      },
+      {
+        "type": "space",
+        "size": 18
+      },
+      {
+        "type": "progress",
+        "style": "pill"
+      },
+      {
+        "type": "space",
+        "size": 14
+      },
+      {
+        "type": "row",
+        "gap": 18,
+        "blocks": [
+          {
+            "type": "button",
+            "action": "like",
+            "size": 34,
+            "color": "#FFFF3030",
+            "fill": "#00000000"
+          },
+          {
+            "type": "button",
+            "action": "previous",
+            "size": 38,
+            "fill": "#00000000"
+          },
+          {
+            "type": "button",
+            "action": "playPause",
+            "size": 54,
+            "fill": "#00000000"
+          },
+          {
+            "type": "button",
+            "action": "next",
+            "size": 38,
+            "fill": "#00000000"
+          }
+        ]
+      },
+      {
+        "type": "space",
+        "grow": true
+      }
+    ]
+  }
+}
