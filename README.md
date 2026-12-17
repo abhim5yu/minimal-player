@@ -1,20 +1,25 @@
 # Minimal Player
 
-A JSON-only custom player for Mochy.
+An immersive, JSON-only Mochy player inspired by the supplied reference.
 
 ## Design
-- Large square album artwork with sharp corners
-- Solid near-black background; no cover-derived blur
-- Song title and artist below the cover
-- One horizontal control row: red like, previous, play/pause and next
-- Native Mochy progress bar and playback actions
+- Portrait-oriented album artwork at the top
+- Cover-derived blurred background with a dark veil
+- Decorative audio-reactive ring around the cover
+- Large song title and flowing synced lyrics
+- Artist and album details near the bottom
+- Vertical translucent like, previous, play/pause and next controls
 
-## Install from link
-In Mochy, open **Settings → Modules → Add module → Add from link** and paste:
+## Install
+This is a **player module**, so install it as a ZIP/GitHub module rather than using the raw manifest link.
 
-`https://raw.githubusercontent.com/abhim5yu/minimal-player/main/manifest.json`
+In Mochy, open **Settings → Modules → Add module → Add from GitHub** and enter:
+
+`https://github.com/abhim5yu/minimal-player`
+
+If your Mochy version offers **Add from file**, download the repository ZIP from GitHub and select it.
 
 ## Notes
-This is a player-style module, not a native-code module. Mochy renders the blocks using its own UI components; no signing key or scripts are included.
+Mochy draws the player using its native module blocks; this repository contains no app code or scripts. The ring is an audio visualizer, not a playback-progress ring. Lyrics display when Mochy has synced lyrics available.
 
-The manifest follows the [Mochy module documentation](https://mochy.fun/wiki/#modules).
+The manifest follows the [Mochy module documentation](https://mochy.fun/wiki/).
