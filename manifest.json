@@ -1,8 +1,8 @@
 {
   "id": "minimal-player",
   "name": "Minimal Player",
-  "version": "1.0.0",
-  "description": "A clean, square-cover Mochy player with a solid background and horizontal playback controls.",
+  "version": "1.0.1",
+  "description": "A minimal Mochy player with square album art, track details beside horizontal playback controls, and a clean black background.",
   "author": "abhim5yu",
   "category": "looks",
   "subcategory": "player",
@@ -11,7 +11,7 @@
     "name": "Minimal",
     "background": {
       "type": "color",
-      "color": "#101010"
+      "color": "#000000"
     },
     "dim": 0,
     "padding": 24,
@@ -30,67 +30,90 @@
         "type": "cover",
         "shape": "square",
         "corner": 0,
-        "size": 0.82,
+        "size": 0.74,
         "fit": "crop",
         "shadow": false
       },
       {
         "type": "space",
-        "size": 26
-      },
-      {
-        "type": "title",
-        "size": 22,
-        "weight": "bold",
-        "align": "start",
-        "color": "#FFFFFF"
-      },
-      {
-        "type": "artist",
-        "size": 14,
-        "align": "start",
-        "color": "#B8B8B8"
-      },
-      {
-        "type": "space",
-        "size": 18
-      },
-      {
-        "type": "progress",
-        "style": "pill"
-      },
-      {
-        "type": "space",
-        "size": 14
+        "size": 28
       },
       {
         "type": "row",
-        "gap": 18,
+        "gap": 10,
         "blocks": [
+          {
+            "type": "column",
+            "grow": true,
+            "blocks": [
+              {
+                "type": "title",
+                "size": 21,
+                "weight": "bold",
+                "align": "start",
+                "color": "#FFFFFF"
+              },
+              {
+                "type": "artist",
+                "size": 14,
+                "align": "start",
+                "color": "#B8B8B8"
+              }
+            ]
+          },
           {
             "type": "button",
             "action": "like",
-            "size": 34,
+            "size": 30,
             "color": "#FFFF3030",
             "fill": "#00000000"
           },
           {
             "type": "button",
             "action": "previous",
-            "size": 38,
+            "size": 30,
             "fill": "#00000000"
           },
           {
             "type": "button",
             "action": "playPause",
-            "size": 54,
+            "size": 42,
             "fill": "#00000000"
           },
           {
             "type": "button",
             "action": "next",
-            "size": 38,
+            "size": 30,
             "fill": "#00000000"
+          }
+        ]
+      },
+      {
+        "type": "space",
+        "size": 22
+      },
+      {
+        "type": "progress",
+        "style": "pill"
+      },
+      {
+        "type": "row",
+        "blocks": [
+          {
+            "type": "time",
+            "show": "elapsed",
+            "size": 12,
+            "color": "#B8B8B8"
+          },
+          {
+            "type": "space",
+            "grow": true
+          },
+          {
+            "type": "time",
+            "show": "length",
+            "size": 12,
+            "color": "#B8B8B8"
           }
         ]
       },
