@@ -51,6 +51,10 @@
             "lines": 1
           }
         ]
+      },
+      {
+        "type": "space",
+        "grow": true
       }
     ],
     "blocks": [
