@@ -1,7 +1,7 @@
 {
   "id": "minimal-player",
   "name": "Minimal Player",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "Churchyard-inspired Mochy player with a dark canvas, flowing lyrics, orange transport controls and a circular seek ring.",
   "author": "abhim5yu",
   "category": "looks",
