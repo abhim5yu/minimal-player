@@ -1,72 +1,177 @@
 {
   "id": "minimal-player",
   "name": "Minimal Player",
-  "version": "2.0.0",
-  "description": "Churchyard-inspired full-screen player: dark canvas, flowing lyrics, orange playback controls and circular artwork.",
+  "version": "2.0.1",
+  "description": "Churchyard-inspired full-screen player with flowing lyrics, orange transport controls and circular artwork.",
   "author": "abhim5yu",
   "player": {
     "id": "churchyard",
     "name": "Churchyard",
-    "background": { "type": "solid", "color": "#FF101010" },
+    "background": {
+      "type": "solid",
+      "color": "#FF101010"
+    },
     "dim": 0,
     "padding": 18,
     "align": "center",
     "scroll": false,
     "blocks": [
-      { "type": "space", "size": 6 },
+      {
+        "type": "space",
+        "size": 6
+      },
       {
         "type": "column",
         "gap": 3,
         "blocks": [
-          { "type": "title", "size": 18, "weight": "semibold", "color": "#FFFFFFFF", "align": "center", "lines": 1 },
-          { "type": "artist", "size": 13, "weight": "medium", "color": "#99FFFFFF", "align": "center", "lines": 1 }
+          {
+            "type": "artist",
+            "size": 12,
+            "weight": "medium",
+            "color": "#80FFFFFF",
+            "align": "center",
+            "lines": 1
+          },
+          {
+            "type": "title",
+            "size": 18,
+            "weight": "semibold",
+            "color": "#FFFFFFFF",
+            "align": "center",
+            "lines": 1
+          }
         ]
       },
-      { "type": "space", "size": 22 },
+      {
+        "type": "space",
+        "size": 20
+      },
       {
         "type": "box",
         "fill": "#0AFFFFFF",
         "corner": 30,
         "stroke": 1,
         "strokeColor": "#12FFFFFF",
-        "padding": 22,
+        "padding": 20,
         "gap": 8,
         "blocks": [
-          { "type": "lyrics", "style": "flow", "height": 170, "size": 17, "color": "#55FFFFFF", "active": "#FFFFFFFF", "align": "center" }
+          {
+            "type": "lyrics",
+            "style": "flow",
+            "height": 160,
+            "size": 17,
+            "color": "#55FFFFFF",
+            "active": "#FFFFFFFF",
+            "align": "center"
+          }
         ]
       },
-      { "type": "space", "size": 16 },
+      {
+        "type": "space",
+        "size": 14
+      },
       {
         "type": "row",
-        "gap": 14,
+        "gap": 16,
         "blocks": [
-          { "type": "button", "action": "otherMenu", "size": 48, "color": "#BFFFFFFF", "fill": "#0DFFFFFF" },
-          { "type": "space", "size": 2 },
-          { "type": "button", "action": "previous", "size": 54, "color": "#FFFFFFFF", "fill": "#14FFFFFF" },
-          { "type": "button", "action": "playPause", "size": 82, "color": "#FFFFFFFF", "fill": "#FFE05A2A" },
-          { "type": "button", "action": "next", "size": 54, "color": "#FFFFFFFF", "fill": "#14FFFFFF" },
-          { "type": "space", "size": 2 },
-          { "type": "button", "action": "like", "size": 48, "color": "#FFFFFFFF", "fill": "#0DFFFFFF" }
+          {
+            "type": "button",
+            "action": "previous",
+            "size": 54,
+            "color": "#FFFFFFFF",
+            "fill": "#14FFFFFF"
+          },
+          {
+            "type": "button",
+            "action": "playPause",
+            "size": 82,
+            "color": "#FFFFFFFF",
+            "fill": "#FFE05A2A"
+          },
+          {
+            "type": "button",
+            "action": "next",
+            "size": 54,
+            "color": "#FFFFFFFF",
+            "fill": "#14FFFFFF"
+          }
         ]
       },
-      { "type": "space", "size": 14 },
+      {
+        "type": "space",
+        "size": 12
+      },
       {
         "type": "stack",
         "height": 350,
         "align": "center",
         "blocks": [
-          { "type": "shape", "shape": "circle", "width": 346, "height": 346, "color": "#00000000", "stroke": 1.5, "strokeColor": "#66FFFFFF" },
-          { "type": "cover", "shape": "circle", "width": 326, "height": 326, "fit": "crop", "shadow": true, "media": ["animated"] }
+          {
+            "type": "shape",
+            "shape": "circle",
+            "width": 346,
+            "height": 346,
+            "color": "#00000000",
+            "stroke": 1.5,
+            "strokeColor": "#66FFFFFF"
+          },
+          {
+            "type": "cover",
+            "shape": "circle",
+            "width": 326,
+            "height": 326,
+            "fit": "crop",
+            "shadow": true,
+            "media": [
+              "animated"
+            ]
+          },
+          {
+            "type": "button",
+            "action": "otherMenu",
+            "size": 44,
+            "color": "#BFFFFFFF",
+            "fill": "#0DFFFFFF",
+            "x": -160,
+            "y": -140
+          },
+          {
+            "type": "button",
+            "action": "like",
+            "size": 44,
+            "color": "#FFFFFFFF",
+            "fill": "#0DFFFFFF",
+            "x": 160,
+            "y": -140
+          }
         ]
       },
-      { "type": "space", "size": 10 },
-      { "type": "progress", "style": "thin", "color": "#FFE05A2A", "track": "#22FFFFFF", "times": false, "seek": true },
-      { "type": "space", "size": 4 }
+      {
+        "type": "space",
+        "size": 8
+      },
+      {
+        "type": "progress",
+        "style": "thin",
+        "color": "#FFE05A2A",
+        "track": "#22FFFFFF",
+        "times": false,
+        "seek": true
+      },
+      {
+        "type": "space",
+        "size": 4
+      }
     ],
-    "menuButton": { "side": "end", "color": "#FFFFFFFF", "fill": "#00000000" },
+    "menuButton": {
+      "side": "end",
+      "color": "#FFFFFFFF",
+      "fill": "#00000000"
+    },
     "designWidth": 390
   },
   "look": {
+    "playerStyle": "MODULE",
     "accentColor": "#E05A2A",
     "pureBlack": "true",
     "blur": "false"
