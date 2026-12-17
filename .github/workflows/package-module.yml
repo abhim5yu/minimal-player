@@ -1,0 +1,44 @@
+name: Package Mochy module
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing GitHub release tag to package
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out release source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name || inputs.tag }}
+
+      - name: Validate manifest and build module archive
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          manifest = json.loads(Path("manifest.json").read_text())
+          assert manifest.get("id") == "minimal-player", "Unexpected module id"
+          assert manifest.get("version"), "Missing module version"
+          shader = Path("shaders/progress-ring.agsl")
+          assert shader.is_file(), "Missing progress-ring shader"
+          print(f"Packaging {manifest['id']} v{manifest['version']}")
+          PY
+          zip -r minimal-player.mochyymodule.zip manifest.json shaders
+
+      - name: Attach module archive to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: gh release upload "$RELEASE_TAG" minimal-player.mochyymodule.zip --clobber
