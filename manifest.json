@@ -1,8 +1,8 @@
 {
   "id": "minimal-player",
   "name": "Minimal Player",
-  "version": "1.0.1",
-  "description": "A minimal Mochy player with square album art, track details beside horizontal playback controls, and a clean black background.",
+  "version": "1.0.2",
+  "description": "An immersive Mochy player inspired by a full-screen poster layout, blurred cover background, lyric-led details and vertical controls.",
   "author": "abhim5yu",
   "category": "looks",
   "subcategory": "player",
@@ -10,11 +10,12 @@
     "id": "minimal",
     "name": "Minimal",
     "background": {
-      "type": "color",
-      "color": "#000000"
+      "type": "coverBlur",
+      "blur": 58,
+      "dim": 0.38
     },
-    "dim": 0,
-    "padding": 24,
+    "dim": 0.12,
+    "padding": 22,
     "align": "center",
     "menuButton": {
       "side": "end",
@@ -27,93 +28,110 @@
         "grow": true
       },
       {
-        "type": "cover",
-        "shape": "square",
-        "corner": 0,
-        "size": 0.74,
-        "fit": "crop",
-        "shadow": false
-      },
-      {
-        "type": "space",
-        "size": 28
-      },
-      {
-        "type": "row",
-        "gap": 10,
+        "type": "stack",
+        "height": 430,
         "blocks": [
           {
-            "type": "column",
-            "grow": true,
-            "blocks": [
-              {
-                "type": "title",
-                "size": 21,
-                "weight": "bold",
-                "align": "start",
-                "color": "#FFFFFF"
-              },
-              {
-                "type": "artist",
-                "size": 14,
-                "align": "start",
-                "color": "#B8B8B8"
-              }
-            ]
+            "type": "visualizer",
+            "style": "ring",
+            "count": 40,
+            "height": 420,
+            "color": "#99FFFFFF",
+            "fill": 0.7,
+            "round": true
           },
           {
-            "type": "button",
-            "action": "like",
-            "size": 30,
-            "color": "#FFFF3030",
-            "fill": "#00000000"
-          },
-          {
-            "type": "button",
-            "action": "previous",
-            "size": 30,
-            "fill": "#00000000"
-          },
-          {
-            "type": "button",
-            "action": "playPause",
-            "size": 42,
-            "fill": "#00000000"
-          },
-          {
-            "type": "button",
-            "action": "next",
-            "size": 30,
-            "fill": "#00000000"
+            "type": "cover",
+            "shape": "square",
+            "corner": 0,
+            "size": 0.96,
+            "aspect": 0.82,
+            "fit": "crop",
+            "shadow": false
           }
         ]
       },
       {
         "type": "space",
-        "size": 22
-      },
-      {
-        "type": "progress",
-        "style": "pill"
+        "size": 26
       },
       {
         "type": "row",
+        "gap": 12,
         "blocks": [
           {
-            "type": "time",
-            "show": "elapsed",
-            "size": 12,
-            "color": "#B8B8B8"
+            "type": "column",
+            "grow": true,
+            "gap": 4,
+            "blocks": [
+              {
+                "type": "title",
+                "size": 42,
+                "weight": "bold",
+                "align": "start",
+                "color": "#FFFFFFFF"
+              },
+              {
+                "type": "lyrics",
+                "style": "flow",
+                "height": 190,
+                "size": 27,
+                "color": "#CCFFFFFF",
+                "active": "#FFFFFFFF",
+                "align": "start"
+              },
+              {
+                "type": "space",
+                "grow": true
+              },
+              {
+                "type": "artist",
+                "size": 14,
+                "align": "start",
+                "color": "#CCFFFFFF"
+              },
+              {
+                "type": "album",
+                "size": 18,
+                "weight": "bold",
+                "align": "start",
+                "color": "#FFFFFFFF"
+              }
+            ]
           },
           {
-            "type": "space",
-            "grow": true
-          },
-          {
-            "type": "time",
-            "show": "length",
-            "size": 12,
-            "color": "#B8B8B8"
+            "type": "column",
+            "gap": 12,
+            "blocks": [
+              {
+                "type": "button",
+                "action": "like",
+                "size": 54,
+                "color": "#FFFFFFFF",
+                "fill": "#22FFFFFF"
+              },
+              {
+                "type": "button",
+                "action": "previous",
+                "size": 54,
+                "color": "#FFFFFFFF",
+                "fill": "#22FFFFFF"
+              },
+              {
+                "type": "button",
+                "action": "playPause",
+                "size": 54,
+                "color": "#FFFFFFFF",
+                "fill": "#22FFFFFF"
+              },
+              {
+                "type": "button",
+                "action": "next",
+                "size": 54,
+                "color": "#FFFFFFFF",
+                "fill": "#22FFFFFF"
+              }
+            ]
           }
         ]
       },
