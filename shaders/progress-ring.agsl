@@ -3,32 +3,34 @@ uniform float progress;
 uniform float density;
 
 half4 main(float2 p) {
-    float2 center = size * 0.5;
-    float2 delta = p - center;
+    float2 c = size * 0.5;
+    float2 v = p - c;
     float radius = min(size.x, size.y) * 0.485;
-    float distanceFromCenter = length(delta);
-    float thickness = 1.6 * density;
+    float d = length(v);
 
-    float ring = 1.0 - smoothstep(thickness - 0.8, thickness + 0.8,
-                                  abs(distanceFromCenter - radius));
+    // A complete low-contrast track, with a warm played arc.
+    float edge = abs(d - radius);
+    float track = 1.0 - smoothstep(1.0 * density, 2.6 * density, edge);
 
-    float angle = atan(delta.x, -delta.y);
+    // Start at 12 o'clock and travel clockwise with playback.
+    float angle = atan(v.x, -v.y);
     if (angle < 0.0) {
-        angle += 6.2831853;
+        angle += 6.28318530718;
     }
+    float sweep = clamp(progress, 0.0, 1.0) * 6.28318530718;
+    float playedArc = step(angle, sweep);
 
-    float endAngle = clamp(progress, 0.0, 1.0) * 6.2831853;
-    float activeArc = 1.0 - smoothstep(endAngle - 0.012, endAngle + 0.012, angle);
+    // A small white position marker follows the end of the played arc.
+    float2 marker = c + float2(sin(sweep), -cos(sweep)) * radius;
+    float markerDistance = length(p - marker);
+    float markerAlpha = 1.0 - smoothstep(3.0 * density, 4.2 * density, markerDistance);
 
-    float2 knobPosition = center + float2(sin(endAngle), -cos(endAngle)) * radius;
-    float knobDistance = length(p - knobPosition);
-    float knob = 1.0 - smoothstep(3.2 * density, 4.2 * density, knobDistance);
+    half3 trackRgb = half3(0.34, 0.34, 0.34);
+    half3 playedRgb = half3(0.91, 0.29, 0.12);
+    half3 ringRgb = mix(trackRgb, playedRgb, playedArc);
+    float ringAlpha = track * 0.78;
 
-    half4 trackColor = half4(0.30, 0.30, 0.30, 0.42) * ring;
-    half4 activeColor = half4(0.91, 0.29, 0.11, 1.0) * ring * activeArc;
-    half4 knobColor = half4(1.0, 1.0, 1.0, 1.0) * knob;
-
-    half4 result = activeColor + trackColor * (1.0 - activeColor.a);
-    result = knobColor + result * (1.0 - knobColor.a);
-    return result;
+    half4 ring = half4(ringRgb, ringAlpha);
+    half4 markerColor = half4(1.0, 1.0, 1.0, markerAlpha);
+    return markerColor + ring * (1.0 - markerColor.a);
 }
