@@ -1,11 +1,9 @@
 {
   "id": "minimal-player",
   "name": "Minimal Player",
-  "version": "1.0.2",
-  "description": "An immersive Mochy player inspired by a full-screen poster layout, blurred cover background, lyric-led details and vertical controls.",
+  "version": "1.0.3",
+  "description": "Immersive portrait-cover player with a blurred cover backdrop, flowing lyrics and vertical translucent controls.",
   "author": "abhim5yu",
-  "category": "looks",
-  "subcategory": "player",
   "player": {
     "id": "minimal",
     "name": "Minimal",
@@ -30,6 +28,7 @@
       {
         "type": "stack",
         "height": 430,
+        "align": "center",
         "blocks": [
           {
             "type": "visualizer",
@@ -44,7 +43,7 @@
             "type": "cover",
             "shape": "square",
             "corner": 0,
-            "size": 0.96,
+            "size": 0.90,
             "aspect": 0.82,
             "fit": "crop",
             "shadow": false
@@ -53,7 +52,7 @@
       },
       {
         "type": "space",
-        "size": 26
+        "size": 22
       },
       {
         "type": "row",
@@ -66,17 +65,18 @@
             "blocks": [
               {
                 "type": "title",
-                "size": 42,
+                "size": 40,
                 "weight": "bold",
                 "align": "start",
-                "color": "#FFFFFFFF"
+                "color": "#FFFFFFFF",
+                "lines": 2
               },
               {
                 "type": "lyrics",
                 "style": "flow",
                 "height": 190,
                 "size": 27,
-                "color": "#CCFFFFFF",
+                "color": "#99FFFFFF",
                 "active": "#FFFFFFFF",
                 "align": "start"
               },
@@ -88,14 +88,16 @@
                 "type": "artist",
                 "size": 14,
                 "align": "start",
-                "color": "#CCFFFFFF"
+                "color": "#CCFFFFFF",
+                "lines": 2
               },
               {
                 "type": "album",
                 "size": 18,
                 "weight": "bold",
                 "align": "start",
-                "color": "#FFFFFFFF"
+                "color": "#FFFFFFFF",
+                "lines": 2
               }
             ]
           },
